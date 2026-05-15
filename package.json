@@ -1,0 +1,22 @@
+{
+  "name": "ultimateqa",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/annatsk02/ultimateqa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/annatsk02/ultimateqa/issues"
+  },
+  "homepage": "https://github.com/annatsk02/ultimateqa#readme",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.8.0"
+  }
+}
