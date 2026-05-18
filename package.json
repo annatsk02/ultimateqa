@@ -16,6 +16,7 @@
   "homepage": "https://github.com/annatsk02/ultimateqa#readme",
   "description": "",
   "devDependencies": {
+    "@faker-js/faker": "^10.4.0",
     "@playwright/test": "^1.60.0",
     "@types/node": "^25.8.0"
   }
