@@ -10,6 +10,7 @@ export class SignUpPage {
     readonly signUpLink: Locator;
     readonly signInLink: Locator;
     readonly signUpBtn: Locator;
+    readonly errorMessage: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -21,6 +22,7 @@ export class SignUpPage {
         this.signUpLink = page.locator('a[href="/users/sign_up"]');
         this.signInLink = page.locator('a[href="/users/sign_in"]');
         this.signUpBtn = page.getByRole('button', { name: 'Sign up' });
+        this.errorMessage = page.locator('class="form-error__list-item"')
     }
 
     async goto() {
@@ -57,5 +59,9 @@ export class SignUpPage {
 
     async clickSignUpBtn() {
         await this.signUpBtn.click()
+    }
+
+    async verifyErrorMessage(expectedMessage: string) {
+        await expect(this.errorMessage).toHaveText(expectedMessage);
     }
 }
