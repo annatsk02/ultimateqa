@@ -14,3 +14,6 @@ export const buildUser = (overrides: Partial<TestUser> = {}): TestUser => ({
   password: faker.internet.password({ length: 12 }),
   ...overrides,
 });
+
+export const passwordOfLength = (length: number) =>
+  faker.internet.password({ length });
