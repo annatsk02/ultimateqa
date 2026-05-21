@@ -49,7 +49,7 @@ test('Sign up without accepted policy', async ({ page }) => {
     await signUpPage.enterPassword(user.password)
 
     await signUpPage.clickSignUpBtn()
-    await signUpPage.verifyErrorMessage('Terms must be accepted')
+    await signUpPage.verifyErrorMessage("Terms must be accepted")
 });
 
 test('Sign up with password same as email', async ({ page }) => {
@@ -60,9 +60,10 @@ test('Sign up with password same as email', async ({ page }) => {
     await signUpPage.enterLastName(user.lastName)
     await signUpPage.enterEmail(user.email)
     await signUpPage.enterPassword(user.email)
+    await signUpPage.clickTermsCheckbox()
 
     await signUpPage.clickSignUpBtn()
-    await signUpPage.verifyErrorMessage('Password cannot be the same as email.')
+    await signUpPage.verifyErrorMessage("Password cannot be the same as email.")
 });
 
 test('Sign up without password', async ({ page }) => {
@@ -72,9 +73,10 @@ test('Sign up without password', async ({ page }) => {
     await signUpPage.enterFirstName(user.firstName)
     await signUpPage.enterLastName(user.lastName)
     await signUpPage.enterEmail(user.email)
+    await signUpPage.clickTermsCheckbox()
 
     await signUpPage.clickSignUpBtn()
-    await signUpPage.verifyErrorMessage('Password cannot be the same as email.')
+    await signUpPage.verifyErrorMessage("Password can't be blank")
 });
 
 test('Sign up without email', async ({ page }) => {
@@ -84,7 +86,8 @@ test('Sign up without email', async ({ page }) => {
     await signUpPage.enterFirstName(user.firstName)
     await signUpPage.enterLastName(user.lastName)
     await signUpPage.enterPassword(user.password)
+    await signUpPage.clickTermsCheckbox()
 
     await signUpPage.clickSignUpBtn()
-    await signUpPage.verifyErrorMessage('Password cannot be the same as email.')
+    await signUpPage.verifyErrorMessage("Email can't be blank")
 });
