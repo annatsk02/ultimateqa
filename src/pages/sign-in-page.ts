@@ -20,7 +20,7 @@ export class SignInPage {
         this.signUpLink = page.locator('a[href="/users/sign_up"]');
         this.signInLink = page.locator('a[href="/users/sign_in"]');
         this.signInBtn = page.getByRole('button', { name: 'Sign in' });
-        this.errorMessage = page.locator('class="form-error__list-item"')
+        this.errorMessage = page.locator('.form-error__list-item');
     }
 
     async goto() {
