@@ -1,18 +1,71 @@
 import { test, expect } from '@playwright/test';
+import { SignInPage } from '../src/pages/sign-in-page';
+import { buildUser } from '../src/helpers/user-data';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+const email = process.env.VALID_USER_EMAIL;
+const password = process.env.VALID_USER_PASSWORD;
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+let signInPage: SignInPage;
+
+if (!email || !password) {
+  throw new Error('Missing VALID_USER_EMAIL or VALID_USER_PASSWORD in .env');
+}
+
+test.beforeEach(async ({ page }, testInfo) => {
+  console.log(`Running ${testInfo.title}`);
+  signInPage = new SignInPage(page);
+  await signInPage.goto();
 });
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test('Sign in with correct credentials', async ({ page }) => {
+  signInPage = new SignInPage(page)
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+  await signInPage.enterEmail(email)
+  await signInPage.enterPassword(password)
 
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+  await signInPage.clickSignInBtn()
+
+  await expect(page.getByRole('link', { name: 'My Dashboard' }).first()).toBeVisible();
+});
+
+test('Sign in with incorrect email', async ({ page }) => {
+  signInPage = new SignInPage(page)
+  const user = buildUser();
+  
+  await signInPage.enterEmail(user.email)
+  await signInPage.enterPassword(password)
+
+  await signInPage.clickSignInBtn()
+  await signInPage.verifyErrorMessage("Invalid email or password.")
+});
+
+test('Sign in with incorrect password', async ({ page }) => {
+  signInPage = new SignInPage(page)
+  const user = buildUser();
+
+  await signInPage.enterEmail(email)
+  await signInPage.enterPassword(user.validPassword)
+
+  await signInPage.clickSignInBtn()
+  await signInPage.verifyErrorMessage("Invalid email or password.")
+});
+
+test('Sign in with empty email', async ({ page }) => {
+  signInPage = new SignInPage(page)
+  const user = buildUser();
+
+  await signInPage.enterPassword(user.validPassword)
+
+  await signInPage.clickSignInBtn()
+  await signInPage.verifyErrorMessage("Invalid email or password.")
+});
+
+test('Sign in with empty password', async ({ page }) => {
+  signInPage = new SignInPage(page)
+  const user = buildUser();
+
+  await signInPage.enterEmail(email)
+
+  await signInPage.clickSignInBtn()
+  await signInPage.verifyErrorMessage("Invalid email or password.")
 });

@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import { faker } from '@faker-js/faker';
 import { SignUpPage } from '../src/pages/sign-up-page';
 import { buildUser } from '../src/helpers/user-data';
 
@@ -13,12 +12,12 @@ test.beforeEach(async ({ page }, testInfo) => {
 
 test('Sign up with 8-characters password', async ({ page }) => {
     signUpPage = new SignUpPage(page);
-    const user = buildUser({ password: faker.internet.password({ length: 8 }) });
+    const user = buildUser();
 
     await signUpPage.enterFirstName(user.firstName)
     await signUpPage.enterLastName(user.lastName)
     await signUpPage.enterEmail(user.email)
-    await signUpPage.enterPassword(user.password)
+    await signUpPage.enterPassword(user.validPassword)
     await signUpPage.clickTermsCheckbox()
 
     await signUpPage.clickSignUpBtn()
@@ -28,12 +27,12 @@ test('Sign up with 8-characters password', async ({ page }) => {
 
 test('Sign up with 7-characters password', async ({ page }) => {
     signUpPage = new SignUpPage(page);
-    const user = buildUser({ password: faker.internet.password({ length: 7 }) });
+    const user = buildUser()
 
     await signUpPage.enterFirstName(user.firstName)
     await signUpPage.enterLastName(user.lastName)
     await signUpPage.enterEmail(user.email)
-    await signUpPage.enterPassword(user.password)
+    await signUpPage.enterPassword(user.invalidPassword)
     await signUpPage.clickTermsCheckbox()
 
     await signUpPage.clickSignUpBtn()
@@ -41,12 +40,12 @@ test('Sign up with 7-characters password', async ({ page }) => {
 
 test('Sign up without accepted policy', async ({ page }) => {
     signUpPage = new SignUpPage(page);
-    const user = buildUser({ password: faker.internet.password({ length: 8 }) });
+    const user = buildUser()
 
     await signUpPage.enterFirstName(user.firstName)
     await signUpPage.enterLastName(user.lastName)
     await signUpPage.enterEmail(user.email)
-    await signUpPage.enterPassword(user.password)
+    await signUpPage.enterPassword(user.validPassword)
 
     await signUpPage.clickSignUpBtn()
     await signUpPage.verifyErrorMessage("Terms must be accepted")
@@ -54,7 +53,7 @@ test('Sign up without accepted policy', async ({ page }) => {
 
 test('Sign up with password same as email', async ({ page }) => {
     signUpPage = new SignUpPage(page);
-    const user = buildUser({ password: faker.internet.password({ length: 8 }) });
+    const user = buildUser()
 
     await signUpPage.enterFirstName(user.firstName)
     await signUpPage.enterLastName(user.lastName)
@@ -81,11 +80,11 @@ test('Sign up without password', async ({ page }) => {
 
 test('Sign up without email', async ({ page }) => {
     signUpPage = new SignUpPage(page);
-    const user = buildUser({ password: faker.internet.password({ length: 8 }) });
+    const user = buildUser();
 
     await signUpPage.enterFirstName(user.firstName)
     await signUpPage.enterLastName(user.lastName)
-    await signUpPage.enterPassword(user.password)
+    await signUpPage.enterPassword(user.validPassword)
     await signUpPage.clickTermsCheckbox()
 
     await signUpPage.clickSignUpBtn()
