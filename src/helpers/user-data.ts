@@ -4,14 +4,16 @@ interface TestUser {
     firstName: string;
     lastName: string;
     email: string;
-    password: string;
+    validPassword: string;
+    invalidPassword: string;
 }
 
 export const buildUser = (overrides: Partial<TestUser> = {}): TestUser => ({
   firstName: faker.person.firstName(),
   lastName: faker.person.lastName(),
   email: faker.internet.email(),
-  password: faker.internet.password({ length: 12 }),
+  validPassword: faker.internet.password({ length: 8 }),
+  invalidPassword: faker.internet.password({ length: 7 }),
   ...overrides,
 });
 
